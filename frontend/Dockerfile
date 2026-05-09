@@ -20,8 +20,13 @@ FROM node:20-alpine AS runner
 WORKDIR /app
 ENV NODE_ENV=production
 ENV PORT=3000
+ENV TZ=Asia/Seoul
 
-# next/image sharp dep 등을 위해 필요한 최소 패키지
+# tzdata: SSR 의 new Date() 가 KST 기준이 되도록 (브라우저와 통일 → React hydration #418 방지)
+RUN apk add --no-cache tzdata && \
+    cp /usr/share/zoneinfo/Asia/Seoul /etc/localtime && \
+    echo "Asia/Seoul" > /etc/timezone
+
 RUN addgroup --system --gid 1001 nodejs && adduser --system --uid 1001 nextjs
 
 COPY --from=builder --chown=nextjs:nodejs /app/.next/standalone ./
