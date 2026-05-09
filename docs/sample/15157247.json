@@ -1,0 +1,204 @@
+{
+  "header": {
+    "resultCode": "string",
+    "resultMsg": "string"
+  },
+  "body": {
+    "items": {
+      "item": {
+        "pbctStatNm": "string",
+        "pbctCdtnNo": 0,
+        "cltrMngNo": "string",
+        "onbidCltrno": 0,
+        "onbidPbancNo": 0,
+        "sqmsList": [
+          {
+            "clandCont": "string",
+            "sqmsCont": "string",
+            "pursAlcCont": "string",
+            "dtlCltrNm": "string"
+          }
+        ],
+        "apslEvlClgList": [
+          {
+            "apslEvlOrgNm": "string",
+            "apslApprNm": "string",
+            "apslEvlYmd": "string",
+            "apslEvlAmt": 0,
+            "urlAdr": "string"
+          }
+        ],
+        "leasInfList": [
+          {
+            "irstDivNm": "string",
+            "cltrInprNm": "string",
+            "bidGrteeAmt": 0,
+            "mthrAmt": 0,
+            "convGrteeAmt": 0,
+            "cfmtnYmd": "string",
+            "mvinYmd": "string"
+          }
+        ],
+        "rgstPrmrInfList": [
+          {
+            "inprStngAmt": 0,
+            "irstDivNm": "string",
+            "cltrInprNm": "string",
+            "rgstYmd": "string"
+          }
+        ],
+        "bidMthodCd": "string",
+        "bidMthodNm": "string",
+        "cptnMthodCd": "string",
+        "cptnMthodNm": "string",
+        "totalamtUnpcDivCd": "string",
+        "totalamtUnpcDivNm": "string",
+        "bidDivCd": "string",
+        "bidDivNm": "string",
+        "cltrUsgLclsCtgrId": "string",
+        "cltrUsgMclsCtgrId": "string",
+        "cltrUsgSclsCtgrId": "string",
+        "cltrUsgLclsCtgrNm": "string",
+        "cltrUsgMclsCtgrNm": "string",
+        "cltrUsgSclsCtgrNm": "string",
+        "onbidCltrNm": "string",
+        "usbdNft": 0,
+        "bidPrgnNft": 0,
+        "dtbtRqrMtrsList": [
+          {
+            "rgtRelCdNm": "string",
+            "acpmPrptBondDclFlnm": "string",
+            "stngYmd": "string",
+            "bondDclrStngAmt": 0,
+            "dtbtRqrYn": "string",
+            "dtbtRqrYmd": "string",
+            "dtbtRqrAmt": 0,
+            "ersrPsblYn": "string",
+            "etcCont": "string"
+          }
+        ],
+        "ocpyRelList": [
+          {
+            "ocpyRelCdNm": "string",
+            "acpmPrptOcpyIrpsFlnm": "string",
+            "ctrtYmd": "string",
+            "mvinYmd": "string",
+            "cfmtnYmd": "string",
+            "acpmGrteeAmt": 0,
+            "rntAmt": 0,
+            "lsdPartCont": "string"
+          }
+        ],
+        "papsInf": [
+          {
+            "dlgtOrgNm": "string",
+            "mngNo": "string",
+            "pbancYmd": "string",
+            "dtbtRqrEdtmYmd": "string",
+            "pbctTdps": "string",
+            "zadr": "string",
+            "alcCont": "string",
+            "pbctEspc": "string",
+            "bidPerd": "string",
+            "opbdYmd": "string",
+            "dodispDudt": "string",
+            "ersrExclRgtCont": "string",
+            "sttyEbrVldCont": "string",
+            "pytnMtrsCont": "string",
+            "prcvYmd": "string",
+            "etcSmryCont": "string",
+            "szrPrptIndctCont": "string"
+          }
+        ],
+        "mdfcnDt": "string",
+        "crtnYn": "string",
+        "dspsMthodCd": "string",
+        "dspsMthodNm": "string",
+        "pvctTrgtYn": "string",
+        "batcBidYn": "string",
+        "cltrBidBgngDt": "string",
+        "cltrBidEndDt": "string",
+        "apslEvlAmt": 0,
+        "lowstBidPrcIndctCont": "string",
+        "frstBidPrc": 0,
+        "apslPrcCtrsLowstBidRto": 0,
+        "frstCtrsLowstBidPrcRto": 0,
+        "ltnoPnu": "string",
+        "rdnmPnu": "string",
+        "lctnSdnm": "string",
+        "lctnSggnm": "string",
+        "lctnEmdNm": "string",
+        "rqstOrgNm": "string",
+        "orgNm": "string",
+        "eltrGrprUseYn": "string",
+        "collbBidPsblYn": "string",
+        "twtmGthrBidPsblYn": "string",
+        "subtBidPsblYn": "string",
+        "evcRsbyTrgtCont": "string",
+        "landSqms": 0,
+        "bldSqms": 0,
+        "alcYn": "string",
+        "dtbtRqrEdtmCont": "string",
+        "rentMthodNm": "string",
+        "rentPerdCont": "string",
+        "zadrNm": "string",
+        "cltrRadr": "string",
+        "locVntyPscdCont": "string",
+        "icdlCdtnCont": "string",
+        "utlzPscdCont": "string",
+        "cltrEtcCont": "string",
+        "dsplVldCont": "string",
+        "purrQlfcCont": "string",
+        "pytnMtrsCont": "string",
+        "frstPbancYmd": "string",
+        "potoUrlList": [
+          {
+            "urlAdr": "string"
+          }
+        ],
+        "poto360DgrUrlList": "string",
+        "vdoUrlAdrList": "string",
+        "lrmUrlAdrList": "string",
+        "lmapUrlAdrList": "string",
+        "batcBidCltrClgList": [
+          {
+            "dspsMthodCd": "string",
+            "dspsMthodNm": "string",
+            "cltrUsgLclsCtgrId": "string",
+            "cltrUsgMclsCtgrId": "string",
+            "cltrUsgSclsCtgrId": "string",
+            "cltrUsgLclsCtgrNm": "string",
+            "cltrUsgMclsCtgrNm": "string",
+            "cltrUsgSclsCtgrNm": "string",
+            "onbidCltrNm": "string",
+            "usbdNft": 0,
+            "landSqms": 0,
+            "bldSqms": 0,
+            "apslEvlAmt": 0,
+            "cltrMngNo": "string",
+            "prptDivCd": "string",
+            "prptDivNm": "string"
+          }
+        ],
+        "crtnLstClgList": [
+          {
+            "crtnYmd": "string",
+            "crtnItemCont": "string",
+            "bfmdfLstCont": "string",
+            "afmdfLstCont": "string"
+          }
+        ],
+        "pbctNo": 0,
+        "pbctNsq": "string",
+        "pbctsn": "string",
+        "prptDivCd": "string",
+        "prptDivNm": "string",
+        "feeRate": 0,
+        "pbctStatCd": "string"
+      }
+    },
+    "pageNo": "string",
+    "totalCount": "string",
+    "numOfRows": "string"
+  }
+}

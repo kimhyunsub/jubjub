@@ -1,0 +1,19 @@
+# 백엔드 단독 운영 시 안전망 (루트 .gitignore 와 중복 OK).
+.gradle/
+build/
+out/
+bin/
+!gradle/wrapper/gradle-wrapper.jar
+
+# IDE
+.idea/
+*.iml
+*.swp
+
+# 로그
+*.log
+
+# Spring 환경변수 (시크릿)
+.env
+.env.*
+!.env.*.example

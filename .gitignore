@@ -1,0 +1,51 @@
+# ===== 시크릿 (절대 커밋 금지) =====
+# 위치 무관, 모든 .env / .env.* 차단. 단 *.example 은 허용해서 템플릿은 공유.
+**/.env
+**/.env.local
+**/.env.prod
+**/.env.staging
+**/.env.development
+**/.env.production
+**/.env.test
+!**/.env.example
+!**/.env.*.example
+
+# ===== Java / Gradle =====
+**/build/
+**/.gradle/
+**/bin/
+**/out/
+*.class
+# gradle wrapper jar 는 커밋 필요 (CI/운영 빌드용)
+!**/gradle/wrapper/gradle-wrapper.jar
+
+# ===== Node / Next.js =====
+**/node_modules/
+**/.next/
+**/dist/
+**/coverage/
+**/.turbo/
+*.tsbuildinfo
+next-env.d.ts
+
+# ===== IDE / Editor =====
+.idea/
+.vscode/
+*.iml
+*.swp
+*.swo
+
+# ===== OS =====
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ===== Logs =====
+*.log
+*.deploy.log
+*.out.log
+*.err.log
+
+# ===== Docker / runtime =====
+**/.docker/
+docker-compose.override.yml

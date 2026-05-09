@@ -1,0 +1,28 @@
+# 줍줍 로컬 개발용 의존 서비스.
+# Spring Boot 는 IntelliJ/gradlew 로 직접 실행, 이 파일은 DB 만 관리한다.
+#
+#   docker compose up -d       # 기동
+#   docker compose down        # 종료 (데이터 유지)
+#   docker compose down -v     # 종료 + 데이터 삭제
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: jubjub-postgres
+    restart: unless-stopped
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_DB: jupjup
+      POSTGRES_USER: jupjup
+      POSTGRES_PASSWORD: jupjup1234
+    volumes:
+      - jubjub-pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U jupjup -d jupjup"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+volumes:
+  jubjub-pgdata:

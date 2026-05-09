@@ -1,0 +1,71 @@
+# 공매딜스캔 운영 배포 (gm.dealscan.co.kr).
+# admin-web 패턴 — 호스트 포트 직접 노출 + attendance-nginx 가 host.docker.internal 로 proxy.
+# 별도 docker network 공유 없이 attendance 와 독립 운영.
+#
+# 운영:
+#   ./scripts/deploy-prod.ps1
+#
+# 환경변수:
+#   .env.prod 에서 로드. .env.prod.example 참고.
+
+services:
+  postgres:
+    image: postgres:16-alpine
+    container_name: jubjub-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB}
+      POSTGRES_USER: ${POSTGRES_USER}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD}
+    expose:
+      - "5432"
+    volumes:
+      - jubjub_pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER} -d ${POSTGRES_DB}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+
+  app:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: jubjub-app
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_PROFILES_ACTIVE: prod
+      DB_URL: jdbc:postgresql://postgres:5432/${POSTGRES_DB}
+      DB_USER: ${POSTGRES_USER}
+      DB_PASSWORD: ${POSTGRES_PASSWORD}
+      ONBID_SERVICE_KEY: ${ONBID_SERVICE_KEY}
+      ONBID_DAILY_LIMIT: ${ONBID_DAILY_LIMIT:-900}
+      ADMIN_TRIGGER_TOKEN: ${ADMIN_TRIGGER_TOKEN}
+      SCHEDULER_ENABLED: ${SCHEDULER_ENABLED:-true}
+      ALLOWED_ORIGINS: ${ALLOWED_ORIGINS}
+    # admin-web 처럼 호스트 포트 직접 노출 → attendance-nginx 가 host.docker.internal:18080 으로 proxy
+    ports:
+      - "18080:8080"
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        # 빌드 타임에 클라이언트 번들로 임베드되는 값
+        NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL}
+    container_name: jubjub-frontend
+    restart: unless-stopped
+    depends_on:
+      - app
+    environment:
+      NODE_ENV: production
+      NEXT_PUBLIC_API_BASE_URL: ${NEXT_PUBLIC_API_BASE_URL}
+    ports:
+      - "13000:3000"
+
+volumes:
+  jubjub_pgdata:

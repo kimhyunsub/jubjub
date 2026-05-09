@@ -1,0 +1,54 @@
+{
+  "header": {
+    "resultMsg": "string",
+    "resultCode": "string"
+  },
+  "body": {
+    "totalCount": "string",
+    "pageNo": "string",
+    "items": {
+      "item": {
+        "scfbAmt": 0,
+        "cltrOpbdDt": "string",
+        "cltrMngNo": "string",
+        "pbctCdtnNo": 0,
+        "onbidCltrno": 0,
+        "onbidPbancNo": 0,
+        "pbctNo": 0,
+        "prptDivCd": "string",
+        "prptDivNm": "string",
+        "dspsMthodCd": "string",
+        "dspsMthodNm": "string",
+        "cltrUsgLclsCtgrId": "string",
+        "cltrUsgMclsCtgrId": "string",
+        "cltrUsgSclsCtgrId": "string",
+        "cltrUsgLclsCtgrNm": "string",
+        "cltrUsgMclsCtgrNm": "string",
+        "cltrUsgSclsCtgrNm": "string",
+        "onbidCltrNm": "string",
+        "landSqms": 0,
+        "bldSqms": 0,
+        "cltrMkrNm": "string",
+        "carMdlNm": "string",
+        "yrmdl": "string",
+        "drvDstc": 0,
+        "fuelCont": "string",
+        "dsvlm": 0,
+        "pbctNsq": "string",
+        "pbctsn": "string",
+        "apslEvlAmt": 0,
+        "lowstBidPrcIndctCont": "string",
+        "apslPrcCtrsLowstBidRto": 0,
+        "frstCtrsLowstBidPrcRto": 0,
+        "apslPrcCtrsScfbPrcRto": 0,
+        "lowstBidCtrsScfbPrcRto": 0,
+        "pbctStatCd": "string",
+        "pbctStatNm": "string",
+        "vldBddrNope": 0,
+        "nfctBddrNope": 0,
+        "feeRate": 0
+      }
+    },
+    "numOfRows": "string"
+  }
+}
